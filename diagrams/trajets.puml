@@ -1,11 +1,4 @@
 @startuml
-enum "::Transport" as C_0010756994970878349204
-enum C_0010756994970878349204 {
-Train
-Voiture
-Vélo
-Avion
-}
 class "basic_string<char>" as C_0001275076681856179721
 class C_0001275076681856179721 {
 __
@@ -17,25 +10,17 @@ abstract C_0009351635475169703052 {
 {abstract} +~Trajet() = 0 : void
 ..
 +Afficher() : void
++GetDepart() const : const string &
++GetDestination() const : const string &
 __
 #Depart : string
 #Destination : string
 }
-class "::TrajetSimple" as C_0009619815377568623948
-class C_0009619815377568623948 {
-+TrajetSimple() : void
-+TrajetSimple(Transport t, string dep, string arr) : void
-..
-+Afficher() : void
-__
-#Tr : Transport
-}
 class "::Cell" as C_0016637019227324362051
 class C_0016637019227324362051 {
-+Cell() : void
-+Cell(TrajetSimple ts, Cell * ptr) : void
++Cell(Trajet * trajet, Cell * ptr) : void
 __
-+data : TrajetSimple
++data : Trajet *
 +next : Cell *
 }
 class "::Liste" as C_0007886257408998827531
@@ -50,22 +35,54 @@ class C_0011253893230025407476 {
 ..
 +Ajouter(Cell * tr) : void
 +Rechercher(string dep, string arr) : void
++afficher() : void
 +construire() : void
++getListeTrajet() : Liste
 __
 #listeTrajet : Liste
 #nbEl : int
 }
+enum "::Transport" as C_0010756994970878349204
+enum C_0010756994970878349204 {
+Train
+Voiture
+Vélo
+Avion
+}
+class "::TrajetSimple" as C_0009619815377568623948
+class C_0009619815377568623948 {
++TrajetSimple() : void
++TrajetSimple(Transport t, string dep, string arr) : void
+..
++Afficher() : void
+__
+#Tr : Transport
+}
+class "::TrajetCompose" as C_0004682363094732590967
+class C_0004682363094732590967 {
++TrajetCompose(string dep, string arr) : void
++~TrajetCompose() : void
+..
++Afficher() : void
++AjouterEtape(const TrajetSimple & trajet) : void
+__
+-listeTrajet : Liste
+}
 C_0009351635475169703052 o-- C_0001275076681856179721 : #Depart
 C_0009351635475169703052 o-- C_0001275076681856179721 : #Destination
-C_0009619815377568623948 ..> C_0001275076681856179721
-C_0009619815377568623948 o-- C_0010756994970878349204 : #Tr
-C_0009351635475169703052 <|-- C_0009619815377568623948
-C_0016637019227324362051 o-- C_0009619815377568623948 : +data
+C_0016637019227324362051 --> C_0009351635475169703052 : +data
 C_0016637019227324362051 --> C_0016637019227324362051 : +next
 C_0007886257408998827531 --> C_0016637019227324362051 : +head
 C_0011253893230025407476 ..> C_0016637019227324362051
 C_0011253893230025407476 ..> C_0001275076681856179721
 C_0011253893230025407476 o-- C_0007886257408998827531 : #listeTrajet
+C_0009619815377568623948 ..> C_0001275076681856179721
+C_0009619815377568623948 o-- C_0010756994970878349204 : #Tr
+C_0009351635475169703052 <|-- C_0009619815377568623948
+C_0004682363094732590967 ..> C_0001275076681856179721
+C_0004682363094732590967 ..> C_0009619815377568623948
+C_0004682363094732590967 o-- C_0007886257408998827531 : -listeTrajet
+C_0009351635475169703052 <|-- C_0004682363094732590967
 
 'Generated with clang-uml, version 0.6.3
 'LLVM version Ubuntu clang version 22.1.2 (1ubuntu1)

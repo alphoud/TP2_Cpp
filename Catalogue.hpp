@@ -19,4 +19,5 @@ class Catalogue {
     void Rechercher(string dep, string arr);
     void construire();
     void afficher();
+    void sauvegarder();
 };

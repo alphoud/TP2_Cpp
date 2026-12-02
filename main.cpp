@@ -1,6 +1,7 @@
 #include <iostream>
 #include <limits>
 #include <string>
+#include <fstream>
 #include "Catalogue.hpp"
 #include "TrajetSimple.hpp"
 #include "TrajetCompose.hpp"
@@ -22,6 +23,7 @@ int main(void){
         printf("\t3: rechercher un trajet\n");
         printf("\t5: supprimer un trajet\n");*/
         printf("\t4: ajouter un trajet composé\n");
+        printf("\t6: Sauvegarder tout les trajets\n");
         printf("\t0: quitter\n");
 
         int choix;
@@ -81,7 +83,23 @@ int main(void){
                 //supprimer(&list);
                 break;
             case 6:
-                //dupliquer(&list);
+                {
+                      ofstream fichier("donnees.csv"); 
+                        Cell* current = cat->getListeTrajet().head;
+                        if (fichier.is_open()) {
+
+                        while (current != nullptr){
+                            fichier << current->data->GetDepart() << ",";
+                            fichier << current->data->GetDestination() << "\n";
+                            fichier.close();
+                            current = current->next;
+                        }
+                        cout << "Données écrites dans donnees.csv" << endl; 
+                        } else {
+                            cout << "Erreur : Impossible d'ouvrir le fichier." << endl;
+                        }
+
+                }
                 break;
             default:
                 printf("choix incorrect\n");

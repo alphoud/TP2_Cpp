@@ -1,6 +1,7 @@
-#include "Catalogue.hpp"
 
+#include "Catalogue.hpp"
 #include "Cell.hpp"
+
 
 void Catalogue::Ajouter(Cell* c){
     c->next = NULL;
@@ -14,7 +15,7 @@ void Catalogue::Ajouter(Cell* c){
     nbEl++;
 }
 
-void Catalogue::Rechercher(string dep, string arr) {
+/* void Catalogue::Rechercher(string dep, string arr) {
     Cell* current = listeTrajet.head;
     while (current != nullptr){
         if (current->data->GetDepart() == dep) break;
@@ -32,7 +33,7 @@ void Catalogue::Rechercher(string dep, string arr) {
     }
 
 
-}
+} */
 
 
 
@@ -43,3 +44,4 @@ void Catalogue::afficher(){
         current = current->next;
     }  
 }
+

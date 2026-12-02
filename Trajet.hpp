@@ -13,7 +13,7 @@ class Trajet {
         Trajet();
         Trajet(string depart, string destination): Depart(depart), Destination(destination){};
         virtual ~Trajet()=0;
-        virtual void Afficher();
+        virtual void Afficher() = 0;
         const string& GetDepart() const;
         const string& GetDestination() const;
 
