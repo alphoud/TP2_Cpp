@@ -17,8 +17,11 @@ void Catalogue::Ajouter(Cell* c){
 /* void Catalogue::Rechercher(string dep, string arr) {
     Cell* current = listeTrajet.head;
     while (current->next != NULL){
-        if ((current->data).Depart == dep) 
+        if ((current->data).Depart == dep) break;
+        else current = current->next;
     }
+
+    if 
 
 
     for (int i=0; i<nbEl; i++){
