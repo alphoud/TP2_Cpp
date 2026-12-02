@@ -1,5 +1,6 @@
 #include "Catalogue.hpp"
 
+#include "Cell.hpp"
 
 void Catalogue::Ajouter(Cell* c){
     c->next = NULL;
@@ -26,7 +27,7 @@ void Catalogue::Rechercher(string dep, string arr) {
             (current->data)->Afficher();
         }
         else{
-            Rechercher((current->data).Depart == arr, )
+            Rechercher((current->data).Depart == arr, );
         }
     }
 

@@ -1,10 +1,40 @@
 #include "TrajetCompose.hpp"
+#include <iostream>
+#include "Cell.hpp"
 
-TrajetCompose::TrajetCompose(Liste liste, string dep, string arr): listeTrajet(liste){
-    Depart = dep;
-    Destination = arr;
+TrajetCompose::TrajetCompose(string dep, string arr)
+    : Trajet(dep, arr), listeTrajet(nullptr) {}
 
-};
+void TrajetCompose::AjouterEtape(const TrajetSimple& trajet) {
+    Cell* nouvelle = new Cell(new TrajetSimple(trajet), nullptr);
+
+    if (listeTrajet.head == nullptr) {
+        listeTrajet.head = nouvelle;
+        return;
+    }
+
+    Cell* dernier = listeTrajet.head;
+    while (dernier->next != nullptr)
+        dernier = dernier->next;
+    dernier->next = nouvelle;
+}
+
+TrajetCompose::~TrajetCompose() {
+    Cell* current = listeTrajet.head;
+    while (current != nullptr) {
+        Cell* next = current->next;
+        delete current;
+        current = next;
+    }
+}
+
+void TrajetCompose::Afficher() {
+    std::cout << "Trajet composé de " << Depart << " à " << Destination << '\n';
+    std::cout << "Étapes :" << '\n';
+    for (Cell* current = listeTrajet.head; current != nullptr; current = current->next) {
+        current->data->Afficher();
+    }
+}
 
 
 

@@ -1,5 +1,6 @@
 #pragma once
 #include "Liste.hpp"
+#include "TrajetSimple.hpp"
 
 
 class TrajetCompose : public Trajet{
@@ -7,7 +8,10 @@ class TrajetCompose : public Trajet{
     Liste listeTrajet;
 
     public:
-    TrajetCompose(Liste liste, string dep, string arr);
+    TrajetCompose(string dep, string arr);
+    void AjouterEtape(const TrajetSimple& trajet);
+    ~TrajetCompose() override;
+    void Afficher() override;
 
 };
 
