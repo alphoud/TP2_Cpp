@@ -18,6 +18,20 @@ class Catalogue {
     void Ajouter(Cell* tr);
     void Rechercher(string dep, string arr);
     void construire();
+    void RechercherAvancee(string dep, string arr);
     void afficher();
-    void sauvegarder();
+
+    private:
+            bool estVilleVisitee(string ville,
+                                 string depInitial,
+                                 string arrFinal,
+                                 Trajet** chemin,
+                                 int profondeur);
+    
+            void rechercherAvanceeRec(string villeCourante,
+                                      string arr,
+                                      Trajet** chemin,
+                                      int profondeur,
+                                      bool* utilises,
+                                      int& nbSolutions);
 };
