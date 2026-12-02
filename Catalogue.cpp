@@ -27,7 +27,7 @@ void Catalogue::Ajouter(Cell* c){
 
 void Catalogue::afficher(){
     Cell* current = listeTrajet.head;
-    while (current->next != NULL){
+    while (current != NULL){
         (current->data).Afficher();
         current = current->next;
     }  
