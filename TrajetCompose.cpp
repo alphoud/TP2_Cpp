@@ -6,8 +6,5 @@ TrajetCompose::TrajetCompose(Liste liste, string dep, string arr): listeTrajet(l
 
 };
 
-/*
 
 
-
-*/

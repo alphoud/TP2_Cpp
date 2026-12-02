@@ -7,7 +7,7 @@ class TrajetCompose : public Trajet{
     Liste listeTrajet;
 
     public:
-    TrajetCompose(Liste liste, string dep, string arr): listeTrajet(liste){};
-    void get_depart();
-    void get_destination();
+    TrajetCompose(Liste liste, string dep, string arr);
+
 };
+
