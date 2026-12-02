@@ -8,6 +8,7 @@
 #include "Catalogue.hpp"
 #include "TrajetSimple.hpp"
 #include "TrajetCompose.hpp"
+#include <typeinfo>
 using namespace std;
 
 static void libererCatalogue(Catalogue*& cat) {
@@ -116,7 +117,21 @@ int main(void){
                 //supprimer(&list);
                 break;
             case 6:
-                {
+                {     
+                    printf("type de sauvegarde:\n");
+                    printf("\t1: sans critére\n");
+                    printf("\t2: juste trajets simples\n");
+                    printf("\t3: juste trajets composés\n");
+
+                    int choix2;
+                    cin >> choix2;
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                    switch(choix2) {
+                    case 0:
+                        goto menu1;
+                    case 1:
+                        {
                       ofstream fichier("donnees.csv"); 
                         Cell* current = cat->getListeTrajet().head;
                         if (fichier.is_open()) {
@@ -130,7 +145,40 @@ int main(void){
                         } else {
                             cout << "Erreur : Impossible d'ouvrir le fichier." << endl;
                         }
+                        }
+                    case 2: {
+                        ofstream fichier("donnees.csv"); 
+                        Cell* current = cat->getListeTrajet().head;
+                        if (fichier.is_open()) {
 
+                        while (current != nullptr){
+                            if (typeid(current->data) != typeid(TrajetSimple)) continue;
+                            fichier << current->data->Sauvegarder();
+                            current = current->next;
+                        }
+                        cout << "Données écrites dans donnees.csv" << endl;
+                        fichier.close(); 
+                        } else {
+                            cout << "Erreur : Impossible d'ouvrir le fichier." << endl;
+                        }
+                    }
+
+                    case 3:{
+                        ofstream fichier("donnees.csv"); 
+                        Cell* current = cat->getListeTrajet().head;
+                        if (fichier.is_open()) {
+
+                        while (current != nullptr){
+                            if (typeid(current->data) == typeid(TrajetSimple)) continue;
+                            fichier << current->data->Sauvegarder();
+                            current = current->next;
+                        }
+                        cout << "Données écrites dans donnees.csv" << endl;
+                        fichier.close(); 
+                        } else {
+                            cout << "Erreur : Impossible d'ouvrir le fichier." << endl;
+                        }
+                    }
                 }
                 break;
             case 7:
@@ -210,6 +258,7 @@ int main(void){
                 printf("choix incorrect\n");
                 continue ; // revenir au menu
         }
+        menu1:
     }
     fin:
     //libererCatalogue(cat);
