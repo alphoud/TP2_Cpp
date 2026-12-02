@@ -19,10 +19,9 @@ int main(void){
         printf("menu:\n");
         printf("\t1: ajouter un trajet simple\n");
         printf("\t2: afficher le catalogue\n");
-        /*
         printf("\t3: rechercher un trajet\n");
-        printf("\t5: supprimer un trajet\n");*/
         printf("\t4: ajouter un trajet composé\n");
+        //printf("\t5: supprimer un trajet\n");
         printf("\t6: Sauvegarder tout les trajets\n");
         printf("\t0: quitter\n");
 
@@ -50,7 +49,14 @@ int main(void){
                 cat->afficher();
                 break;
             case 3:
-                //cat.rechercher();
+                {
+                    string dep, arr;
+                    cout << "Saisissez un départ: ";
+                    getline(cin,dep);
+                    cout << "Saisissez une arrivée: ";
+                    getline(cin,arr);
+                    cat->Rechercher(dep,arr);
+                }
                 break;
             case 4:
                 {
