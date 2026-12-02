@@ -1,6 +1,6 @@
 # Compilateur et options
 CXX      = g++
-CXXFLAGS = -std=c++11 -Wall -Wextra -g -I.
+CXXFLAGS = -g -O0
 
 # Nom de l'exécutable
 TARGET   = catalogue
