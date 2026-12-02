@@ -12,6 +12,6 @@ class TrajetCompose : public Trajet{
     void AjouterEtape(const TrajetSimple& trajet);
     ~TrajetCompose() override;
     void Afficher() override;
-
+    string Sauvegarder() override;
 };
 

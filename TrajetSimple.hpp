@@ -10,4 +10,5 @@ class TrajetSimple : public Trajet{
     TrajetSimple();
     TrajetSimple(Transport t, string dep, string arr): Trajet(dep,arr), Tr(t){};
     void Afficher() override;
+    string Sauvegarder() override;
 };

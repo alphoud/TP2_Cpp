@@ -7,6 +7,23 @@
 #include "TrajetCompose.hpp"
 using namespace std;
 
+static void libererCatalogue(Catalogue*& cat) {
+    if (cat == nullptr) {
+        return;
+    }
+
+    Cell* current = cat->getListeTrajet().head;
+    while (current != nullptr) {
+        Cell* next = current->next;
+        delete current->data; // Appel polymorphique de ~TrajetSimple() ou ~TrajetCompose()
+        delete current;
+        current = next;
+    }
+
+    delete cat;
+    cat = nullptr;
+}
+
 
 int main(void){
     
@@ -14,6 +31,23 @@ int main(void){
     Cell c(&t1,NULL);
     Liste l = &c;
     Catalogue *cat = new Catalogue(l,1);
+
+    cat->Ajouter(new Cell(new TrajetSimple(Train, "Amsterdal", "Berlin"), nullptr));
+
+    // 2 : TC1 = B -> Y -> C
+    TrajetCompose* tc1 = new TrajetCompose("Berlin", "Chambéry");
+    tc1->AjouterEtape(TrajetSimple(Voiture, "Berlin", "Yaoundé"));
+    tc1->AjouterEtape(TrajetSimple(Train, "Yaoundé", "Chambéry"));
+    cat->Ajouter(new Cell(tc1, nullptr));
+
+    // 3 : TS2 = B -> C en Avion
+    cat->Ajouter(new Cell(new TrajetSimple(Avion, "Bruxelles", "Caire"), nullptr));
+
+    // 4 : TC2 = A -> Z -> C
+    TrajetCompose* tc2 = new TrajetCompose("Abidjan", "Caire");
+    tc2->AjouterEtape(TrajetSimple(Train, "Abidjan", "Zurich"));
+    tc2->AjouterEtape(TrajetSimple(Voiture, "Zurich", "Caire"));
+    cat->Ajouter(new Cell(tc2, nullptr));
 
     while(1) {
         printf("menu:\n");
@@ -95,12 +129,11 @@ int main(void){
                         if (fichier.is_open()) {
 
                         while (current != nullptr){
-                            fichier << current->data->GetDepart() << ",";
-                            fichier << current->data->GetDestination() << "\n";
-                            fichier.close();
+                            fichier << current->data->Sauvegarder();
                             current = current->next;
                         }
-                        cout << "Données écrites dans donnees.csv" << endl; 
+                        cout << "Données écrites dans donnees.csv" << endl;
+                        fichier.close(); 
                         } else {
                             cout << "Erreur : Impossible d'ouvrir le fichier." << endl;
                         }
@@ -113,6 +146,7 @@ int main(void){
         }
     }
     fin:
+    //libererCatalogue(cat);
     printf("au revoir\n");
     return 0;
 }

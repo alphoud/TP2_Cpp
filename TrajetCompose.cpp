@@ -36,5 +36,14 @@ void TrajetCompose::Afficher() {
     }
 }
 
+string TrajetCompose::Sauvegarder(){
+    string result = "";
+    for (Cell* current = listeTrajet.head; current != nullptr; current = current->next) {
+        result += current->data->GetDepart() + "," + current->data->GetDestination() + "-"; 
+    }
+    result = result + "\n";
+    return result;
+}
+
 
 

@@ -14,6 +14,7 @@ class Trajet {
         Trajet(string depart, string destination): Depart(depart), Destination(destination){};
         virtual ~Trajet()=0;
         virtual void Afficher() = 0;
+        virtual string Sauvegarder() = 0;
         const string& GetDepart() const;
         const string& GetDestination() const;
 
