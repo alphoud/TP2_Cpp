@@ -2,13 +2,15 @@
 #include <limits>
 #include <string>
 #include "Catalogue.hpp"
+#include "TrajetSimple.hpp"
+#include "TrajetCompose.hpp"
 using namespace std;
 
 
 int main(void){
     
-    TrajetSimple t1 = TrajetSimple(Voiture,"Paris","Bruxelles");
-    Cell c = Cell(t1,NULL);
+    TrajetSimple t1(Voiture,"Paris","Bruxelles");
+    Cell c(&t1,NULL);
     Liste l = &c;
     Catalogue *cat = new Catalogue(l,1);
 
@@ -18,8 +20,8 @@ int main(void){
         printf("\t2: afficher le catalogue\n");
         /*
         printf("\t3: rechercher un trajet\n");
-        printf("\t4: ajouter un trajet composé\n");
         printf("\t5: supprimer un trajet\n");*/
+        printf("\t4: ajouter un trajet composé\n");
         printf("\t0: quitter\n");
 
         int choix;
@@ -36,7 +38,8 @@ int main(void){
                     getline(cin,dep);
                     cout << "Saisissez une arrivée: ";
                     getline(cin,arr);
-                    Cell* newC = new Cell(TrajetSimple(Voiture,dep,arr),NULL);
+                    Cell* newC = new Cell(
+                        new TrajetSimple(Voiture,dep,arr),NULL);
                     cat->Ajouter(newC);
                     cat->afficher();
                 }
@@ -48,7 +51,31 @@ int main(void){
                 //cat.rechercher();
                 break;
             case 4:
-                //ajouter_en_queue(&list);
+                {
+                    string dep, arr;
+                    cout << "Saisissez un départ: ";
+                    getline(cin,dep);
+                    cout << "Saisissez une arrivée: ";
+                    getline(cin,arr);
+                    auto* compose = new TrajetCompose(dep, arr);
+                    string departEtape = dep;
+                    while (departEtape != arr) {
+                        string arriveeEtape;
+                        cout << "Arrivée de l'étape depuis " << departEtape << " : ";
+                        getline(cin, arriveeEtape);
+
+                        if (arriveeEtape.empty() || arriveeEtape == departEtape) {
+                            cout << "Cette arrivée ne permet pas de continuer le trajet.\n";
+                            continue;
+                        }
+
+                        TrajetSimple etape(Voiture, departEtape, arriveeEtape);
+                        compose->AjouterEtape(etape);
+                        departEtape = arriveeEtape;
+                    }
+
+                    cat->Ajouter(new Cell(compose, nullptr));
+                }
                 break;
             case 5:
                 //supprimer(&list);
