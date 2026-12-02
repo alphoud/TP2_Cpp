@@ -28,7 +28,7 @@ int main(void){
                 (*cat).Ajouter(&c2);
                 c.data.Afficher();
                 c2.data.Afficher();
-                c2.next->data.Afficher();
+                //c2.next->data.Afficher();
                 break;
             case 2:
                 //cat.Afficher();

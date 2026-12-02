@@ -7,9 +7,6 @@ class TrajetSimple : protected Trajet{
     Transport Tr;
     public:
     TrajetSimple();
-    TrajetSimple(Transport t, string dep, string arr): Tr(t){
-        this->Depart = dep;
-        this->Destination = arr;
-    };
+    TrajetSimple(Transport t, string dep, string arr): Trajet(dep,arr), Tr(t){};
     void Afficher();
 };
