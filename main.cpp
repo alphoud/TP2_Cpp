@@ -260,6 +260,7 @@ int main(void){
         }
         menu1:
     }
+    }
     fin:
     //libererCatalogue(cat);
     printf("au revoir\n");
