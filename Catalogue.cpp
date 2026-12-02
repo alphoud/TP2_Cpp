@@ -13,20 +13,27 @@ void Catalogue::Ajouter(Cell* c){
     nbEl++;
 }
 
-/* void Catalogue::Rechercher(string dep, string arr) {
+void Catalogue::Rechercher(string dep, string arr) {
     Cell* current = listeTrajet.head;
     while (current->next != NULL){
         if ((current->data).Depart == dep) break;
         else current = current->next;
     }
 
-    if 
-
-
-    for (int i=0; i<nbEl; i++){
-        if (listeTrajet)
+    if ((current->data).Destination == arr) return;
+    else{
+        if ((current->data).Destination == dep && (current->data).Depart == arr){
+            (current->data).Afficher();
+        }
+        else{
+            Rechercher((current->data).Depart == arr, )
+        }
     }
-} */
+
+
+}
+
+
 
 void Catalogue::afficher(){
     Cell* current = listeTrajet.head;
