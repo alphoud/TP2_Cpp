@@ -2,7 +2,7 @@
 #include "Transport.hpp"
 #include "Trajet.hpp"
 
-class TrajetSimple : protected Trajet{
+class TrajetSimple : Trajet{
     protected:
     Transport Tr;
     

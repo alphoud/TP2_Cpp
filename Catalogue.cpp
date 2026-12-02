@@ -15,15 +15,15 @@ void Catalogue::Ajouter(Cell* c){
 
 void Catalogue::Rechercher(string dep, string arr) {
     Cell* current = listeTrajet.head;
-    while (current->next != NULL){
-        if ((current->data).Depart == dep) break;
+    while (current != nullptr){
+        if (current->data->GetDepart() == dep) break;
         else current = current->next;
     }
 
-    if ((current->data).Destination == arr) return;
+    if (current->data->GetDestination() == arr) return;
     else{
-        if ((current->data).Destination == dep && (current->data).Depart == arr){
-            (current->data).Afficher();
+        if ((current->data)->GetDestination() == dep && (current->data).Depart == arr){
+            (current->data)->Afficher();
         }
         else{
             Rechercher((current->data).Depart == arr, )
@@ -37,8 +37,8 @@ void Catalogue::Rechercher(string dep, string arr) {
 
 void Catalogue::afficher(){
     Cell* current = listeTrajet.head;
-    while (current->next != NULL){
-        (current->data).Afficher();
+    while (current != nullptr){
+        current->data->Afficher();
         current = current->next;
     }  
 }

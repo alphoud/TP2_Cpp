@@ -1,11 +1,11 @@
 #pragma once
-#include "TrajetSimple.hpp"
+#include "Trajet.hpp"
 
 
 class Cell{
     public:
-    TrajetSimple data;
+    Trajet* data;
     Cell * next;
     Cell();
-    Cell(TrajetSimple ts, Cell* ptr): data(ts), next(ptr){};
+    Cell(Trajet* ts, Cell* ptr): data(ts), next(ptr){};
 };
