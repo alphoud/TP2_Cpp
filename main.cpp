@@ -2,6 +2,9 @@
 #include <limits>
 #include <string>
 #include <fstream>
+#include <sstream>
+#include <vector>
+#include <utility>
 #include "Catalogue.hpp"
 #include "TrajetSimple.hpp"
 #include "TrajetCompose.hpp"
@@ -24,6 +27,11 @@ static void libererCatalogue(Catalogue*& cat) {
     cat = nullptr;
 }
 
+static Catalogue* creerCatalogueVide() {
+    Liste listeVide(nullptr);
+    return new Catalogue(listeVide, 0);
+}
+
 
 int main(void){
     
@@ -32,23 +40,7 @@ int main(void){
     Liste l = &c;
     Catalogue *cat = new Catalogue(l,1);
 
-    cat->Ajouter(new Cell(new TrajetSimple(Train, "Amsterdal", "Berlin"), nullptr));
-
-    // 2 : TC1 = B -> Y -> C
-    TrajetCompose* tc1 = new TrajetCompose("Berlin", "Chambéry");
-    tc1->AjouterEtape(TrajetSimple(Voiture, "Berlin", "Yaoundé"));
-    tc1->AjouterEtape(TrajetSimple(Train, "Yaoundé", "Chambéry"));
-    cat->Ajouter(new Cell(tc1, nullptr));
-
-    // 3 : TS2 = B -> C en Avion
-    cat->Ajouter(new Cell(new TrajetSimple(Avion, "Bruxelles", "Caire"), nullptr));
-
-    // 4 : TC2 = A -> Z -> C
-    TrajetCompose* tc2 = new TrajetCompose("Abidjan", "Caire");
-    tc2->AjouterEtape(TrajetSimple(Train, "Abidjan", "Zurich"));
-    tc2->AjouterEtape(TrajetSimple(Voiture, "Zurich", "Caire"));
-    cat->Ajouter(new Cell(tc2, nullptr));
-
+   
     while(1) {
         printf("menu:\n");
         printf("\t1: ajouter un trajet simple\n");
@@ -57,6 +49,7 @@ int main(void){
         printf("\t4: ajouter un trajet composé\n");
         //printf("\t5: supprimer un trajet\n");
         printf("\t6: Sauvegarder tout les trajets\n");
+        printf("\t7: Charger\n");
         printf("\t0: quitter\n");
 
         int choix;
@@ -138,6 +131,79 @@ int main(void){
                             cout << "Erreur : Impossible d'ouvrir le fichier." << endl;
                         }
 
+                }
+                break;
+            case 7:
+                {
+                    ifstream fichier("donnees.csv");
+                    string ligne;
+
+                    if (fichier.is_open()) {
+
+                    while (getline(fichier, ligne)) {
+                        size_t separateur = ligne.find(':');
+
+                        if (separateur == string::npos) {
+                            stringstream ss(ligne);
+                            string depart, arrivee;
+
+                            if (!getline(ss, depart, ',') || !getline(ss, arrivee, ',')) {
+                                cerr << "Ligne CSV invalide : " << ligne << '\n';
+                                continue;
+                            }
+
+                            cat->Ajouter(new Cell(
+                                new TrajetSimple(Voiture, depart, arrivee),
+                                nullptr
+                            ));
+                            continue;
+                        }
+
+                        string contenuEtapes = ligne.substr(separateur + 1);
+                        stringstream ssEtapes(contenuEtapes);
+                        string segment;
+                        vector<pair<string, string>> etapes;
+                        bool invalide = false;
+
+                        while (getline(ssEtapes, segment, '%')) {
+                            if (segment.empty()) {
+                                continue; 
+                            }
+
+                            stringstream ssSegment(segment);
+                            string depart, arrivee;
+
+                            if (!getline(ssSegment, depart, ',') ||
+                                !getline(ssSegment, arrivee, ',')) {
+                                invalide = true;
+                                break;
+                            }
+
+                            etapes.emplace_back(depart, arrivee);
+                        }
+
+                        if (invalide || etapes.empty()) {
+                            cerr << "Trajet composé invalide : " << ligne << '\n';
+                            continue;
+                        }
+
+                        auto* compose = new TrajetCompose(
+                            etapes.front().first,
+                            etapes.back().second
+                        );
+
+                        for (const auto& etape : etapes) {
+                            TrajetSimple trajet(Voiture, etape.first, etape.second);
+                            compose->AjouterEtape(trajet);
+                        }
+
+                        cat->Ajouter(new Cell(compose, nullptr));
+                    }
+
+                    fichier.close();
+                    } else {
+                        cout << "Erreur : Impossible de lire le fichier." << endl;
+                    }
                 }
                 break;
             default:
