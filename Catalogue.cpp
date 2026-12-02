@@ -14,7 +14,5 @@ void Catalogue::Ajouter(Cell* c){
 }
 
 void Catalogue::Rechercher(string dep, string arr) {
-    for (int i=0; i<nbEl; i++){
-        if (listeTrajet)
-    }
+  
 }

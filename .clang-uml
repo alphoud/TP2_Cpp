@@ -1,0 +1,11 @@
+compilation_database_dir: .
+output_directory: diagrams
+
+diagrams:
+  trajets:
+    type: class
+    glob:
+      - "*.cpp"
+      - "*.h"
+    using_namespace:
+      - std

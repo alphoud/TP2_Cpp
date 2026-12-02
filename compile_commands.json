@@ -1,0 +1,36 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++11",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-I.",
+      "-c",
+      "-o",
+      "main.o",
+      "main.cpp"
+    ],
+    "directory": "/home/rakito/Documents/INSA/TP2_Cpp",
+    "file": "/home/rakito/Documents/INSA/TP2_Cpp/main.cpp",
+    "output": "/home/rakito/Documents/INSA/TP2_Cpp/main.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-std=c++11",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-I.",
+      "-c",
+      "-o",
+      "Catalogue.o",
+      "Catalogue.cpp"
+    ],
+    "directory": "/home/rakito/Documents/INSA/TP2_Cpp",
+    "file": "/home/rakito/Documents/INSA/TP2_Cpp/Catalogue.cpp",
+    "output": "/home/rakito/Documents/INSA/TP2_Cpp/Catalogue.o"
+  }
+]
